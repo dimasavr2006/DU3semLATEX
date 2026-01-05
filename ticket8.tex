@@ -1,0 +1,84 @@
+\section{8) Интегрирующий множитель. Решить уравнение: $(x + y^2)dx - 2xydy = 0$.}
+
+\subsection*{Теоретическая часть}
+
+\begin{definition}
+	Пусть дано уравнение $M(x,y)dx + N(x,y)dy = 0$, которое не является уравнением в полных дифференциалах (т.е. $\frac{\partial M}{\partial y} \neq \frac{\partial N}{\partial x}$).
+	Функция $\mu(x,y) \not\equiv 0$ называется \textbf{интегрирующим множителем}, если после умножения обеих частей уравнения на эту функцию оно превращается в уравнение в полных дифференциалах:
+	$$ \frac{\partial (\mu M)}{\partial y} = \frac{\partial (\mu N)}{\partial x} $$
+\end{definition}
+
+Раскрывая производные произведения, получаем уравнение в частных производных для нахождения $\mu$:
+$$ M\frac{\partial \mu}{\partial y} - N\frac{\partial \mu}{\partial x} = \mu \left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right) $$
+
+На практике часто ищут интегрирующий множитель, зависящий только от одной переменной.
+\begin{enumerate}
+	\item Если величина $\psi(x) = \frac{1}{N}\left( \frac{\partial M}{\partial y} - \frac{\partial N}{\partial x} \right)$ зависит только от $x$, то существует интегрирующий множитель $\mu = \mu(x)$, который находится по формуле:
+	$$ \mu(x) = e^{\int \psi(x) dx} $$
+	\item Если величина $\phi(y) = \frac{1}{M}\left( \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \right)$ зависит только от $y$, то существует интегрирующий множитель $\mu = \mu(y)$:
+	$$ \mu(y) = e^{\int \phi(y) dy} $$
+\end{enumerate}
+
+\subsection*{Практическая часть}
+
+\begin{example}{Решение уравнения}
+	Решить уравнение:
+	$$ (x + y^2)dx - 2xy dy = 0 $$
+	
+	**1. Проверка на полный дифференциал.**
+	$$ M(x,y) = x + y^2, \quad N(x,y) = -2xy $$
+	Найдем частные производные:
+	$$ \frac{\partial M}{\partial y} = \frac{\partial}{\partial y}(x + y^2) = 2y $$
+	$$ \frac{\partial N}{\partial x} = \frac{\partial}{\partial x}(-2xy) = -2y $$
+	Так как $2y \neq -2y$, уравнение не является уравнением в полных дифференциалах.
+	
+	**2. Поиск интегрирующего множителя.**
+	Проверим, существует ли множитель, зависящий только от $x$. Вычислим выражение:
+	$$ \frac{1}{N}\left( \frac{\partial M}{\partial y} - \frac{\partial N}{\partial x} \right) = \frac{1}{-2xy} (2y - (-2y)) = \frac{4y}{-2xy} = -\frac{2}{x} $$
+	Результат зависит только от $x$. Значит, ищем $\mu = \mu(x)$.
+	
+	Найдем $\mu(x)$:
+	$$ \frac{d \ln \mu}{dx} = -\frac{2}{x} $$
+	$$ \ln |\mu| = -2 \ln |x| = \ln |x|^{-2} $$
+	$$ \mu(x) = \frac{1}{x^2} $$
+	
+	**3. Преобразование уравнения.**
+	Умножим исходное уравнение на $\mu(x) = \frac{1}{x^2}$. Заметим, что при этом мы сужаем область определения ($x \neq 0$). Случай $x=0$ нужно проверить отдельно.
+	$$ \frac{x + y^2}{x^2} dx - \frac{2xy}{x^2} dy = 0 $$
+	$$ \left( \frac{1}{x} + \frac{y^2}{x^2} \right) dx - \frac{2y}{x} dy = 0 $$
+	
+	Проверим условие точности для новых функций $\tilde{M} = \frac{1}{x} + \frac{y^2}{x^2}$ и $\tilde{N} = -\frac{2y}{x}$:
+	$$ \frac{\partial \tilde{M}}{\partial y} = \frac{\partial}{\partial y}\left( \frac{1}{x} + y^2 x^{-2} \right) = 2y x^{-2} = \frac{2y}{x^2} $$
+	$$ \frac{\partial \tilde{N}}{\partial x} = \frac{\partial}{\partial x}\left( -2y x^{-1} \right) = -2y (-1) x^{-2} = \frac{2y}{x^2} $$
+	Равенство выполняется. Теперь это уравнение в полных дифференциалах.
+	
+	**4. Решение уравнения.**
+	Общий интеграл $U(x,y) = C$ найдем с помощью криволинейного интеграла.
+	В качестве начальной точки $(x_0, y_0)$ выберем $(1, 0)$ (так как $x \neq 0$).
+	$$ U(x,y) = \int_{1}^{x} \tilde{M}(t, 0) dt + \int_{0}^{y} \tilde{N}(x, t) dt = C $$
+	
+	Считаем первый интеграл (при $y=0$):
+	$$ \tilde{M}(t, 0) = \frac{1}{t} + \frac{0^2}{t^2} = \frac{1}{t} $$
+	$$ \int_{1}^{x} \frac{dt}{t} = \ln|t| \Big|_{1}^{x} = \ln|x| - \ln 1 = \ln|x| $$
+	
+	Считаем второй интеграл (при фиксированном $x$):
+	$$ \tilde{N}(x, t) = -\frac{2t}{x} $$
+	$$ \int_{0}^{y} \left( -\frac{2t}{x} \right) dt = -\frac{1}{x} \int_{0}^{y} 2t \, dt = -\frac{1}{x} t^2 \Big|_{0}^{y} = -\frac{y^2}{x} $$
+	
+	Складываем результаты:
+	$$ U(x,y) = \ln|x| - \frac{y^2}{x} = C $$
+	
+	Это решение можно записать в другом виде. Пусть $C = -\ln|C_1|$.
+	$$ \ln|x| - \frac{y^2}{x} = -\ln|C_1| $$
+	$$ \frac{y^2}{x} = \ln|x| + \ln|C_1| = \ln|C_1 x| $$
+	$$ y^2 = x \ln|C_1 x| $$
+	
+	**5. Проверка потерянных решений.**
+	При умножении на $\frac{1}{x^2}$ мы могли потерять решение $x=0$.
+	Подставим $x=0$ в исходное уравнение $(x + y^2)dx - 2xy dy = 0$.
+	Если $x=0$, то $dx=0$.
+	$$ (0 + y^2)\cdot 0 - 2\cdot 0 \cdot y \cdot dy = 0 \implies 0=0 $$
+	Значит, $x=0$ также является решением.
+	
+	\textbf{Ответ:} $\ln|x| - \frac{y^2}{x} = C$ (или $y^2 = x \ln|C_1 x|$) и $x=0$.
+\end{example}

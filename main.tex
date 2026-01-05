@@ -1,0 +1,229 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Кодировка и шрифты ---
+\usepackage{cmap}                   % Поиск и копирование русского текста
+\usepackage[T2A]{fontenc}           % Кодировка шрифтов
+\usepackage[utf8]{inputenc}         % Кодировка исходного файла
+\usepackage[english,russian]{babel} % Русский язык
+
+% --- Математика ---
+\usepackage{amsmath, amsfonts, amssymb, amsthm, mathtools}
+\usepackage{icomma}                 % Умная запятая
+
+% --- Оформление страницы ---
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2cm, right=1.5cm}
+\usepackage{parskip}                % Отступы между абзацами
+\usepackage{indentfirst}            % Красная строка
+
+% --- Графика ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+\usepackage{tikz}
+
+% --- Графики (исправляет ошибку "Environment axis undefined") ---
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18} 
+
+% --- Гиперссылки ---
+\usepackage[unicode=true, colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black]{hyperref}
+\usepackage{bookmark}
+
+% --- Красивые блоки (tcolorbox) ---
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox} 
+
+% 1. Определение (Синий)
+\newtcolorbox{definition}[2][]{
+	enhanced,
+	breakable, % <--- ДОБАВЛЕНО: разрешает перенос на новую страницу
+	attach boxed title to top left={yshift=-3mm, xshift=3mm},
+	colback=blue!5!white,
+	colframe=blue!75!black,
+	coltitle=white,
+	title=\textbf{Определение\ifstrempty{#2}{}{: #2}},
+	fonttitle=\bfseries,
+	boxed title style={size=small,colback=blue!75!black},
+	sharp corners=downhill,
+	arc=3mm,
+	drop shadow,
+	#1
+}
+
+% 2. Теорема (Красный)
+\newtcolorbox{theorem}[2][]{
+	enhanced,
+	breakable, % <--- ДОБАВЛЕНО
+	attach boxed title to top left={yshift=-3mm, xshift=3mm},
+	colback=red!5!white,
+	colframe=red!75!black,
+	coltitle=white,
+	title=\textbf{Теорема\ifstrempty{#2}{}{: #2}},
+	fonttitle=\bfseries,
+	boxed title style={size=small,colback=red!75!black},
+	sharp corners=downhill,
+	arc=3mm,
+	drop shadow,
+	#1
+}
+
+% 3. Пример / Решение (Зеленый)
+\newtcolorbox{example}[2][]{
+	enhanced,
+	breakable, % <--- ДОБАВЛЕНО
+	colback=green!5!white,
+	colframe=green!60!black,
+	coltitle=white,
+	title=\textbf{Пример / Решение\ifstrempty{#2}{}{: #2}},
+	fonttitle=\bfseries,
+	sharp corners,
+	rounded corners=all,
+	arc=2mm,
+	boxrule=1pt,
+	#1
+}
+
+% 4. Замечание (Серый/Желтый)
+\newtcolorbox{note}[2][]{
+	enhanced,
+	breakable, % <--- ДОБАВЛЕНО
+	colback=yellow!10!white,
+	colframe=gray!50!black,
+	coltitle=white,
+	title=\textbf{Замечание\ifstrempty{#2}{}{: #2}},
+	fonttitle=\bfseries,
+	#1
+}
+
+% --- Колонтитулы ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Дифференциальные уравнения}
+\fancyhead[R]{\small Экзамен}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt} % Исправление Warning'а
+
+\begin{document}
+	
+	% --- Титульник ---
+	\begin{titlepage}
+		\centering
+		\vspace*{6cm}
+		{\Huge \bfseries ОТВЕТЫ К ЭКЗАМЕНУ \par}
+		\vspace{1.5cm}
+		{\Large \bfseries Дисциплина: Дифференциальные уравнения \par}
+		\vspace{1cm}
+		{\large Предварительный список вопросов \par}
+		\vfill
+		{\large \today \par}
+	\end{titlepage}
+	
+	% --- Оглавление ---
+	\tableofcontents
+	\newpage
+	
+% --- Подключение билетов ---
+
+% 1
+\clearpage
+\input{ticket1.tex}
+
+% 2
+\clearpage
+\input{ticket2.tex}
+
+% 3
+\clearpage
+\input{ticket3.tex}
+
+% 4
+\clearpage
+\input{ticket4.tex}
+
+% 5
+\clearpage
+\input{ticket5.tex}
+
+% 6
+\clearpage
+\input{ticket6.tex}
+
+% 7
+\clearpage
+\input{ticket7.tex}
+
+% 8
+\clearpage
+\input{ticket8.tex}
+
+% 9
+\clearpage
+\input{ticket9.tex}
+
+% 10
+\clearpage
+\input{ticket10.tex}
+
+% 11
+\clearpage
+\input{ticket11.tex}
+
+% 12
+\clearpage
+\input{ticket12.tex}
+
+% 13
+\clearpage
+\input{ticket13.tex}
+
+% 14
+\clearpage
+\input{ticket14.tex}
+
+% 15
+\clearpage
+\input{ticket15.tex}
+
+% 16
+\clearpage
+\input{ticket16.tex}
+
+% 17
+\clearpage
+\input{ticket17.tex}
+
+% 18
+\clearpage
+\input{ticket18.tex}
+
+% 19
+\clearpage
+\input{ticket19.tex}
+
+% 20
+\clearpage
+\input{ticket20.tex}
+
+% 21
+\clearpage
+\input{ticket21.tex}
+
+% 22
+\clearpage
+\input{ticket22.tex}
+
+% 23
+\clearpage
+\input{ticket23.tex}
+
+% 24
+\clearpage
+\input{ticket24.tex}
+
+% 25
+\clearpage
+\input{ticket25.tex}
+
+\end{document}

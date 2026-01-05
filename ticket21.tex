@@ -1,0 +1,113 @@
+\section{21) Матричный метод (метод Эйлера) для решения систем дифференциальных уравнений. Теорема об общем решении матричного уравнения. Замечание о кратных собственных значениях. Решить систему уравнений.}
+
+\subsection*{Теоретическая часть}
+
+Рассмотрим систему линейных однородных дифференциальных уравнений с постоянными коэффициентами, записанную в нормальной форме:
+$$
+\begin{cases}
+	\frac{dy_1}{dt} = a_{11}y_1 + a_{12}y_2 + \dots + a_{1n}y_n \\
+	\dots \\
+	\frac{dy_n}{dt} = a_{n1}y_1 + a_{n2}y_2 + \dots + a_{nn}y_n
+\end{cases}
+$$
+В матричном виде эту систему можно записать как:
+\begin{equation*}
+	\mathbf{Y}' = A\mathbf{Y}, \quad \text{где } \mathbf{Y} = \begin{pmatrix} y_1 \\ \vdots \\ y_n \end{pmatrix}, \quad A = \begin{pmatrix} a_{11} & \dots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{n1} & \dots & a_{nn} \end{pmatrix}
+\end{equation*}
+
+\begin{definition}
+	\textbf{Матричный метод (метод Эйлера)} заключается в поиске решения системы в виде:
+	$$ \mathbf{Y}(t) = \mathbf{v} e^{\lambda t}, $$
+	где $\lambda$ — некоторое число (собственное значение), а $\mathbf{v}$ — постоянный ненулевой вектор (собственный вектор).
+\end{definition}
+
+Подставим предполагаемое решение в уравнение $\mathbf{Y}' = A\mathbf{Y}$:
+$$ (\mathbf{v} e^{\lambda t})' = A (\mathbf{v} e^{\lambda t}) \implies \lambda \mathbf{v} e^{\lambda t} = A \mathbf{v} e^{\lambda t} $$
+Сокращая на $e^{\lambda t} \neq 0$, получаем уравнение для поиска $\lambda$ и $\mathbf{v}$:
+$$ A\mathbf{v} = \lambda \mathbf{v} \quad \Longleftrightarrow \quad (A - \lambda E)\mathbf{v} = \mathbf{0}, $$
+где $E$ — единичная матрица.
+
+Для существования нетривиального решения $\mathbf{v} \neq \mathbf{0}$ определитель матрицы системы должен быть равен нулю:
+$$ \det(A - \lambda E) = 0 $$
+Это уравнение называется \textit{характеристическим уравнением}. Его корни $\lambda_1, \dots, \lambda_n$ являются собственными значениями матрицы $A$.
+
+\begin{theorem}{Об общем решении однородной системы}
+	Если все $n$ корней характеристического уравнения $\lambda_1, \dots, \lambda_n$ различны, то им соответствуют $n$ линейно независимых собственных векторов $\mathbf{v}_1, \dots, \mathbf{v}_n$.
+	
+	В этом случае функции $\mathbf{Y}_k(t) = \mathbf{v}_k e^{\lambda_k t}$ ($k=1,\dots,n$) образуют фундаментальную систему решений (ФСР), и общее решение системы записывается в виде:
+	$$ \mathbf{Y}(t) = C_1 \mathbf{v}_1 e^{\lambda_1 t} + C_2 \mathbf{v}_2 e^{\lambda_2 t} + \dots + C_n \mathbf{v}_n e^{\lambda_n t}, $$
+	где $C_1, \dots, C_n$ — произвольные постоянные.
+\end{theorem}
+
+\begin{note}
+	\textbf{Замечание о кратных собственных значениях:}
+	Если среди корней характеристического уравнения есть кратные (например, корень $\lambda$ кратности $k$), то структура решения зависит от количества линейно независимых собственных векторов, соответствующих этому значению (геометрической кратности).
+	\begin{itemize}
+		\item Если геометрическая кратность совпадает с алгебраической ($k$), то мы имеем $k$ линейно независимых решений вида $\mathbf{v}_i e^{\lambda t}$.
+		\item Если геометрическая кратность меньше алгебраической, то недостающие решения ищутся в виде произведения векторного многочлена степени не выше $k-1$ на экспоненту:
+		$$ \mathbf{Y}(t) = (\mathbf{h}_0 + \mathbf{h}_1 t + \dots + \mathbf{h}_{m} t^m) e^{\lambda t} $$
+		или с помощью построения цепочек присоединенных векторов (Жорданова форма).
+	\end{itemize}
+\end{note}
+
+\subsection*{Практическая часть}
+
+Необходимо решить систему уравнений:
+$$
+\begin{cases}
+	\frac{dx}{dt} = 3x - y + z \\
+	\frac{dy}{dt} = -x + 5y - z \\
+	\frac{dz}{dt} = x - y + 3z
+\end{cases}
+$$
+
+\begin{example}{Решение}
+	\textbf{1. Запишем матрицу системы:}
+	$$ A = \begin{pmatrix} 3 & -1 & 1 \\ -1 & 5 & -1 \\ 1 & -1 & 3 \end{pmatrix} $$
+	
+	\textbf{2. Составим характеристическое уравнение:}
+	$$ \det(A - \lambda E) = \begin{vmatrix} 3-\lambda & -1 & 1 \\ -1 & 5-\lambda & -1 \\ 1 & -1 & 3-\lambda \end{vmatrix} = 0 $$
+	
+	Вычислим определитель. Вычтем из первой строки третью: $R_1 - R_3$:
+	$$ \begin{vmatrix} 2-\lambda & 0 & -(2-\lambda) \\ -1 & 5-\lambda & -1 \\ 1 & -1 & 3-\lambda \end{vmatrix} = (2-\lambda) \begin{vmatrix} 1 & 0 & -1 \\ -1 & 5-\lambda & -1 \\ 1 & -1 & 3-\lambda \end{vmatrix} $$
+	Разложим по первой строке:
+	$$ (2-\lambda) \left( 1 \cdot \begin{vmatrix} 5-\lambda & -1 \\ -1 & 3-\lambda \end{vmatrix} + (-1) \cdot \begin{vmatrix} -1 & 5-\lambda \\ 1 & -1 \end{vmatrix} \right) = 0 $$
+	$$ (2-\lambda) \left[ ((5-\lambda)(3-\lambda) - 1) - (1 - (5-\lambda)) \right] = 0 $$
+	$$ (2-\lambda) [ (\lambda^2 - 8\lambda + 15 - 1) - (1 - 5 + \lambda) ] = 0 $$
+	$$ (2-\lambda) [ \lambda^2 - 8\lambda + 14 + 4 - \lambda ] = 0 $$
+	$$ (2-\lambda) [ \lambda^2 - 9\lambda + 18 ] = 0 $$
+	Решим квадратное уравнение $\lambda^2 - 9\lambda + 18 = 0$. По теореме Виета корни $3$ и $6$.
+	
+	\textbf{Собственные значения:} $\lambda_1 = 2, \; \lambda_2 = 3, \; \lambda_3 = 6$.
+	Все корни действительные и различные.
+	
+	\textbf{3. Найдем собственные векторы.}
+	
+	\underline{Для $\lambda_1 = 2$:} Решаем $(A - 2E)\mathbf{v} = 0$.
+	$$ \begin{pmatrix} 1 & -1 & 1 \\ -1 & 3 & -1 \\ 1 & -1 & 1 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} $$
+	Сложим $R_1$ и $R_2$: $2y = 0 \Rightarrow y=0$.
+	Из $R_1$: $x - 0 + z = 0 \Rightarrow x = -z$.
+	Пусть $z=1$, тогда $x=-1$.
+	Собственный вектор: $\mathbf{v}_1 = \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}$.
+	
+	\underline{Для $\lambda_2 = 3$:} Решаем $(A - 3E)\mathbf{v} = 0$.
+	$$ \begin{pmatrix} 0 & -1 & 1 \\ -1 & 2 & -1 \\ 1 & -1 & 0 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \mathbf{0} $$
+	Из $R_3$: $x - y = 0 \Rightarrow x = y$.
+	Из $R_1$: $-y + z = 0 \Rightarrow z = y$.
+	Пусть $y=1$, тогда $x=1, z=1$.
+	Собственный вектор: $\mathbf{v}_2 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$.
+	
+	\underline{Для $\lambda_3 = 6$:} Решаем $(A - 6E)\mathbf{v} = 0$.
+	$$ \begin{pmatrix} -3 & -1 & 1 \\ -1 & -1 & -1 \\ 1 & -1 & -3 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \mathbf{0} $$
+	Умножим $R_2$ на $-1$: $x + y + z = 0$.
+	Сложим $R_3$ и исходное $R_2$: $(1-1)x + (-1-1)y + (-3-1)z = -2y - 4z = 0 \Rightarrow y = -2z$.
+	Из $x + y + z = 0$: $x - 2z + z = 0 \Rightarrow x = z$.
+	Пусть $z=1$, тогда $y=-2, x=1$.
+	Собственный вектор: $\mathbf{v}_3 = \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}$.
+	
+	\textbf{4. Запишем общее решение.}
+	$$ \mathbf{X}(t) = C_1 \mathbf{v}_1 e^{2t} + C_2 \mathbf{v}_2 e^{3t} + C_3 \mathbf{v}_3 e^{6t} $$
+	
+	В координатной форме:
+	$$ \begin{cases} x(t) = -C_1 e^{2t} + C_2 e^{3t} + C_3 e^{6t} \\ y(t) = C_2 e^{3t} - 2C_3 e^{6t} \\ z(t) = C_1 e^{2t} + C_2 e^{3t} + C_3 e^{6t} \end{cases} $$
+\end{example}
